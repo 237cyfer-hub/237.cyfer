@@ -106,12 +106,22 @@ insert into public.organizations (id, name, slug, created_by) values
 insert into public.organization_members (organization_id, user_id, role) values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '33333333-3333-4333-8333-333333333333', 'member');
 
-insert into public.plans (id, product_id, tier, cadence, currency, amount_minor, limits, is_active) values
-  ('dddddddd-dddd-4ddd-8ddd-dddddddddddd', 'business-desk', 'starter', 'monthly', 'XAF', 5000, '{}', true),
-  ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', 'assistant', 'starter', 'monthly', 'XAF', 5000, '{}', true);
-insert into public.subscriptions (organization_id, product_id, plan_id, status, currency, amount_minor, period_started_at, period_ends_at) values
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'business-desk', 'dddddddd-dddd-4ddd-8ddd-dddddddddddd', 'active', 'XAF', 5000, now(), now() + interval '1 month'),
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'assistant', 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', 'active', 'XAF', 5000, now(), now() + interval '1 month');
+insert into public.subscriptions (organization_id, product_id, plan_id, status, currency, amount_minor, period_started_at, period_ends_at)
+select 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', p.product_id, p.id, 'active', p.currency, p.amount_minor,
+  now(), now() + interval '1 month'
+from public.plans p
+where (p.product_id, p.tier, p.cadence, p.currency) in (
+  ('business-desk', 'starter', 'monthly', 'XAF'),
+  ('assistant', 'starter', 'monthly', 'XAF')
+);
+
+do $$
+begin
+  if (select count(*) from public.subscriptions where organization_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') <> 2 then
+    raise exception 'CI fixture requires seeded Business Desk and Assistant plans';
+  end if;
+end;
+$$;
 
 insert into public.business_customers (organization_id, name) values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Tenant A customer'),

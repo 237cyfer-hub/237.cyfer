@@ -14,7 +14,7 @@ The workspace provides service and schedule administration, recent/upcoming appo
 
 Booking uses the shared Resend settings from Flow operations: RESEND_API_KEY and a verified EMAIL_FROM. Confirmation and change emails are sent to the customer's supplied email. If email is not configured or Resend rejects a request, the booking remains saved; the page still returns the private management link and reports that email was not sent.
 
-Vercel Cron invokes /api/cron/booking every 15 minutes. The job claims upcoming appointments in a 45-minute window around the 24-hour mark, sends a reminder, and records successful delivery. Failed messages become eligible for a later retry. The endpoint requires Authorization: Bearer <CRON_SECRET>. The configured cadence requires Vercel Pro when using Cron; Vercel Hobby is for personal, non-commercial use and is not suitable for CYFER production. Vercel Schedules is now a public-beta successor and existing Cron Jobs remain supported. Any migration needs a matching change to schedule configuration and invocation verification. See the [Vercel Cron](https://vercel.com/docs/cron-jobs), [Schedules](https://vercel.com/docs/schedules), and [Hobby plan](https://vercel.com/docs/plans/hobby) documentation.
+Vercel Cron invokes /api/cron/booking every 15 minutes. The job claims upcoming appointments in a 45-minute window around the 24-hour mark, sends a reminder, and records successful delivery. Failed messages become eligible for a later retry. The endpoint requires Authorization: Bearer <CRON_SECRET>. The configured cadence requires Vercel Pro when using Cron; Vercel Hobby is for personal, non-commercial use and is not suitable for CYFER production. Vercel classified Cron Jobs as legacy on December 16, 2026, while noting existing jobs continue; Vercel Schedules is its public-beta successor. Any migration needs a matching change to schedule configuration and invocation verification. See the [Vercel Cron](https://vercel.com/docs/cron-jobs), [Schedules](https://vercel.com/docs/schedules), and [Hobby plan](https://vercel.com/docs/plans/hobby) documentation.
 
 ## Setup
 
@@ -32,3 +32,4 @@ The public availability and booking APIs are rate-limited by a server-derived cl
 ## Verification status
 
 The Booking application code, request validation, HMAC/token helpers, route compilation, and production bundle are checked locally. The seven migrations have not been executed against PostgreSQL/Supabase in this worktree. Live transactional email, cron scheduling, RLS, transaction locking, and production customer journeys remain unverified until credentials and a project are available.
+

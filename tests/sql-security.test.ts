@@ -36,6 +36,13 @@ test("Data API table grants are explicit, RLS-backed, and scoped by role", () =>
   assert.doesNotMatch(grants, /grant all privileges on all tables in schema public to authenticated/i);
 });
 
+test("public function execution defaults are revoked globally for the migration owner", () => {
+  const privileges = readFileSync(join(migrationDirectory, "0020_function_default_privileges.sql"), "utf8");
+  assert.match(privileges, /revoke execute on all functions in schema public from public/i);
+  assert.match(privileges, /alter default privileges for role postgres\s+revoke execute on functions from public/i);
+  assert.doesNotMatch(privileges, /alter default privileges for role postgres in schema public\s+revoke execute on functions from public/i);
+});
+
 test("every SECURITY DEFINER migration function fixes a trusted search_path", () => {
   const migrations = readdirSync(migrationDirectory).filter(name => name.endsWith(".sql"));
   const unsafe: string[] = [];

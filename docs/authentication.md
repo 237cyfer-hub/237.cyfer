@@ -18,7 +18,7 @@ The invitation flow is implemented locally and covered by token, redirect, and S
 ## Supabase setup
 
 1. Create a Supabase project and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or the legacy anon-key fallback), `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_APP_URL` in `.env.local` and the deployment secret store.
-2. Apply `supabase/migrations/0001_initial_schema.sql` through `0019_explicit_api_grants.sql` in order to a fresh project. The last migration grants the Supabase Data API roles the minimum table privileges required by the app; PostgreSQL RLS policies still decide which rows each role can reach.
+2. Apply `supabase/migrations/0001_initial_schema.sql` through `0020_function_default_privileges.sql` in order to a fresh project. Migrations 0019 and 0020 grant the Supabase Data API roles only the table privileges required by the app and remove the default `PUBLIC EXECUTE` function grant; PostgreSQL RLS policies still decide which rows each role can reach.
 3. In Supabase Auth, enable email/password and email confirmation. Configure SMTP before inviting customers so confirmation and reset mail reaches them reliably.
 4. Add the exact allowed callback URLs for local development and the production domain, including `/auth/callback`.
 5. Register the founder account, confirm its email, then grant that account Super Administrator using the one-time SQL in [database.md](database.md).

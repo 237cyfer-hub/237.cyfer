@@ -23,23 +23,30 @@ See [docs/architecture.md](docs/architecture.md), [docs/database.md](docs/databa
 
 CYFER is a web application, not a Windows installer. To run it locally on Windows:
 
-1. Install Node.js 22.13.0 or newer, then open PowerShell in this repository.
-2. Install the CI-tested pnpm version and the project packages:
+1. Install Node.js 22.13.0 or newer.
+2. Clone the validated branch and enter the project directory. The code is on `codex/security-nextjs` while the draft PR is under review:
+
+   ```powershell
+   git clone --branch codex/security-nextjs --single-branch https://github.com/237cyfer-hub/237.cyfer.git
+   Set-Location 237.cyfer
+   ```
+
+3. Install the CI-tested pnpm version and the project packages:
 
    ```powershell
    npm install --global pnpm@10.32.0
    pnpm install --frozen-lockfile
    ```
 
-3. Create your local environment file:
+4. Create your local environment file:
 
    ```powershell
    Copy-Item .env.example .env.local
    ```
 
-4. Create a Supabase project. Put its project URL, publishable key, and server-only service-role key in `.env.local`; leave optional payment, AI, and email credentials blank until those providers are configured. Never commit `.env.local` or share secret keys in chat.
-5. Apply `supabase/migrations/0001_initial_schema.sql` through `0020_function_default_privileges.sql` in order to the fresh Supabase project, then configure email confirmation and the local callback URL as described in [auth setup](docs/authentication.md).
-6. Start the development server and open `http://localhost:3000`:
+5. Create a Supabase project. Put its project URL, publishable key, and server-only service-role key in `.env.local`; leave optional payment, AI, and email credentials blank until those providers are configured. Never commit `.env.local` or share secret keys in chat.
+6. Apply `supabase/migrations/0001_initial_schema.sql` through `0020_function_default_privileges.sql` in order to the fresh Supabase project, then configure email confirmation and the local callback URL as described in [auth setup](docs/authentication.md).
+7. Start the development server and open `http://localhost:3000`:
 
    ```powershell
    pnpm dev
